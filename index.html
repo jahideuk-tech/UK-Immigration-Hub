@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UK Visa &amp; Immigration Rules Guide (2026–2027)</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    // Custom GOV.UK-inspired Tailwind color tokens
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            gov: {
+              black: '#0b0c0c',
+              blue: '#1d70b8',
+              darkBlue: '#003078',
+              lightBlue: '#e8f1f8',
+              grey: '#f3f2f1',
+              midGrey: '#b1b4b6',
+              darkGrey: '#505a5f',
+              green: '#00703c',
+              red: '#d4351c',
+              yellow: '#ffdd00',
+              purple: '#4c2c92',
+              orange: '#f47738',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Base styling & smooth transitions */
+    body {
+      background-color: #f3f2f1;
+      color: #0b0c0c;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    /* GOV.UK focus ring style */
+    button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 3px solid #ffdd00;
+      outline-offset: 0;
+      box-shadow: 0 0 0 3px #0b0c0c;
+    }
+
+    /* Drawer animation */
+    #drawer-panel {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #drawer-backdrop {
+      transition: opacity 0.25s ease;
+    }
+
+    /* Subtle fade-in for tab switching */
+    .fade-in {
+      animation: fadeIn 0.2s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Custom scrollbar for filter pills on mobile */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top GOV.UK-Inspired Header -->
+  <header class="bg-gov-black text-white border-b-[10px] border-gov-blue">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2.5 mb-1">
+            <!-- Simple civic crown/shield inline SVG emblem -->
+            <svg class="w-7 h-7 text-white shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-tight">
+              UK Visa &amp; Immigration Rules Guide <span class="text-gov-yellow">(2026–2027)</span>
+            </h1>
+          </div>
+          <p class="text-sm sm:text-base text-gray-300 max-w-3xl">
+            Interactive directory of UK Home Office visa routes, 10-year &amp; child rules, and Dec 2026 / Jan 2027 updates.
+          </p>
+        </div>
+        <div class="flex items-center gap-2 text-xs font-medium bg-white/10 px-3 py-1.5 rounded-full self-start sm:self-center whitespace-nowrap">
+          <span class="w-2 h-2 rounded-full bg-gov-yellow"></span>
+          <span>Updated: December 2026</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Clear Disclaimer Banner -->
+  <div class="bg-gov-lightBlue border-b border-gov-blue/25">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-start gap-2.5 text-sm text-gov-black">
+      <svg class="w-5 h-5 text-gov-blue shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+      </svg>
+      <p>
+        <strong class="font-semibold">Informational Guide Only:</strong> This app summarises UK immigration routes and upcoming 2026–2027 rule changes for everyday applicants, families, and advisers. Immigration rules change frequently—always verify your specific circumstances on
+        <span class="font-semibold text-gov-blue underline">GOV.UK</span> or with a regulated immigration adviser (OISC/IAA or SRA) before applying.
+      </p>
+    </div>
+  </div>
+
+  <!-- Navigation Tabs -->
+  <nav class="bg-white border-b border-gray-300 sticky top-0 z-20 shadow-sm" aria-label="Primary sections">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex gap-1 sm:gap-2 overflow-x-auto no-scrollbar -mb-px">
+        <button data-tab="directory" class="tab-btn whitespace-nowrap px-4 py-3.5 text-sm sm:text-base font-semibold border-b-4 border-gov-blue text-gov-blue transition-colors">
+          Visa Directory
+        </button>
+        <button data-tab="timeline" class="tab-btn whitespace-nowrap px-4 py-3.5 text-sm sm:text-base font-semibold border-b-4 border-transparent text-gov-darkGrey hover:text-gov-black hover:border-gray-300 transition-colors flex items-center gap-2">
+          <span>Updates Timeline (2026–2027)</span>
+          <span class="text-[11px] font-bold bg-gov-red text-white px-2 py-0.5 rounded">5</span>
+        </button>
+        <button data-tab="checker" class="tab-btn whitespace-nowrap px-4 py-3.5 text-sm sm:text-base font-semibold border-b-4 border-transparent text-gov-darkGrey hover:text-gov-black hover:border-gray-300 transition-colors">
+          10-Year &amp; Kids Checker
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ================= TAB 1: VISA DIRECTORY ================= -->
+    <section id="tab-directory" class="tab-panel fade-in">
+      <!-- Search & Filters Card -->
+      <div class="bg-white rounded-lg border border-gray-300 p-4 sm:p-5 mb-6 shadow-sm">
+        <div class="flex flex-col md:flex-row gap-4 md:items-center justify-between mb-4">
+          <div class="relative flex-1 max-w-xl">
+            <label for="visa-search" class="sr-only">Search UK visas</label>
+            <svg class="w-5 h-5 text-gov-darkGrey absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input
+              id="visa-search"
+              type="text"
+              placeholder="Search visas, thresholds, rules (e.g. Skilled Worker, 7-year, Form T, Graduate)..."
+              class="w-full pl-10 pr-4 py-2.5 border-2 border-gov-black rounded-md text-sm sm:text-base text-gov-black placeholder-gray-500 bg-white"
+            />
+          </div>
+          <div class="text-sm text-gov-darkGrey font-medium" id="results-count">
+            Showing all visas
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="category-filters" role="group" aria-label="Filter by visa category">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Visa Cards Grid -->
+      <div id="visa-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="hidden bg-white rounded-lg border border-gray-300 p-10 text-center">
+        <p class="text-lg font-bold text-gov-black mb-1">No matching visas found</p>
+        <p class="text-sm text-gov-darkGrey mb-4">Try clearing your search term or selecting "All" categories.</p>
+        <button id="reset-filters-btn" class="px-4 py-2 bg-gov-blue text-white font-semibold rounded-md hover:bg-gov-darkBlue transition-colors text-sm">
+          Reset Search &amp; Filters
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= TAB 2: UPDATES TIMELINE ================= -->
+    <section id="tab-timeline" class="tab-panel hidden fade-in">
+      <div class="mb-6">
+        <h2 class="text-2xl font-extrabold text-gov-black mb-1">Key UK Immigration Updates Timeline (2026–2027)</h2>
+        <p class="text-gov-darkGrey text-sm sm:text-base">
+          Chronological summary of confirmed and upcoming Home Office policy changes taking effect in late December 2026 and January 2027.
+        </p>
+      </div>
+
+      <div class="relative border-l-4 border-gov-blue ml-3 sm:ml-6 space-y-6 pb-4" id="timeline-container">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ================= TAB 3: 10-YEAR & KIDS CHECKER ================= -->
+    <section id="tab-checker" class="tab-panel hidden fade-in">
+      <div class="max-w-3xl mx-auto">
+        <div class="mb-6">
+          <h2 class="text-2xl font-extrabold text-gov-black mb-1">10-Year Residence &amp; Kids Route Checker</h2>
+          <p class="text-gov-darkGrey text-sm sm:text-base">
+            Select the options below to identify the most likely UK immigration or citizenship pathway for a child or parent.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-lg border border-gray-300 p-5 sm:p-6 shadow-sm space-y-6">
+          <!-- Step 1 -->
+          <div>
+            <label class="block text-sm font-bold text-gov-black mb-2">1. Where was the child born?</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="q-birth">
+              <button type="button" data-value="uk" class="checker-opt border-2 border-gov-blue bg-gov-lightBlue text-gov-black font-semibold px-4 py-3 rounded-md text-left text-sm transition-all">
+                Born in the UK
+              </button>
+              <button type="button" data-value="abroad" class="checker-opt border-2 border-gray-300 bg-white text-gov-black font-medium px-4 py-3 rounded-md text-left text-sm hover:border-gov-blue transition-all">
+                Born outside the UK
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div>
+            <label class="block text-sm font-bold text-gov-black mb-2">2. Continuous years lived in the UK</label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="q-years">
+              <button type="button" data-value="under7" class="checker-opt border-2 border-gray-300 bg-white text-gov-black font-medium px-4 py-3 rounded-md text-left text-sm hover:border-gov-blue transition-all">
+                Under 7 years
+              </button>
+              <button type="button" data-value="7to9" class="checker-opt border-2 border-gov-blue bg-gov-lightBlue text-gov-black font-semibold px-4 py-3 rounded-md text-left text-sm transition-all">
+                7 to 9 years
+              </button>
+              <button type="button" data-value="10plus" class="checker-opt border-2 border-gray-300 bg-white text-gov-black font-medium px-4 py-3 rounded-md text-left text-sm hover:border-gov-blue transition-all">
+                10+ years
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div>
+            <label class="block text-sm font-bold text-gov-black mb-2">3. Who is applying?</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="q-who">
+              <button type="button" data-value="child" class="checker-opt border-2 border-gov-blue bg-gov-lightBlue text-gov-black font-semibold px-4 py-3 rounded-md text-left text-sm transition-all">
+                Applying for the child directly
+              </button>
+              <button type="button" data-value="parent" class="checker-opt border-2 border-gray-300 bg-white text-gov-black font-medium px-4 py-3 rounded-md text-left text-sm hover:border-gov-blue transition-all">
+                Parent applying on family route
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Instant Result Card -->
+        <div id="checker-result" class="mt-6 bg-white rounded-lg border-2 border-gov-blue p-5 sm:p-6 shadow-md fade-in">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+        <!-- Universal Turning 18 & Fee Info Box -->
+        <div class="mt-5 bg-gray-100 border-l-4 border-gov-black p-4 rounded-r-md text-sm text-gov-darkGrey space-y-2">
+          <p><strong class="text-gov-black">Turning 18 Note:</strong> Young adults aged 18+ can only stay on a child/dependant visa if their initial visa started before turning 18, they still live with parent(s) (unless in full-time education), and they are not living an independent life. Applicants aged 18–64 applying for ILR must pass the <em>Life in the UK Test</em> and meet the <em>B1 English</em> requirement (UK GCSEs/A-Levels in English qualify under Private Life rules).</p>
+          <p><strong class="text-gov-black">Fee Waivers:</strong> Families on the 10-year family or Private Life routes who cannot afford essential living costs—or where paying the fee would harm a child's wellbeing—may apply for a Home Office fee waiver.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Slide-Over Detail Drawer Modal -->
+  <div id="drawer-wrapper" class="fixed inset-0 z-50 hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <!-- Backdrop -->
+    <div id="drawer-backdrop" class="absolute inset-0 bg-gov-black/60 opacity-0"></div>
+
+    <!-- Drawer Panel -->
+    <div id="drawer-panel" class="absolute right-0 top-0 bottom-0 w-full max-w-lg bg-white shadow-2xl translate-x-full flex flex-col">
+      <!-- Drawer Header -->
+      <div class="bg-gov-black text-white px-5 py-4 flex items-start justify-between gap-4 border-b-4 border-gov-blue">
+        <div>
+          <span id="drawer-category" class="inline-block text-[11px] font-bold uppercase tracking-wider text-gov-yellow mb-1"></span>
+          <h3 id="drawer-title" class="text-xl font-extrabold leading-tight"></h3>
+        </div>
+        <button id="drawer-close" type="button" class="p-1.5 rounded hover:bg-white/15 text-white transition-colors" aria-label="Close visa details">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Drawer Body -->
+      <div id="drawer-body" class="flex-1 overflow-y-auto p-5 sm:p-6 space-y-5 text-sm sm:text-base">
+        <!-- Populated dynamically by JS -->
+      </div>
+
+      <!-- Drawer Footer -->
+      <div class="border-t border-gray-200 px-5 py-3.5 bg-gov-grey flex items-center justify-between gap-3">
+        <span class="text-xs text-gov-darkGrey">Verify full criteria on GOV.UK</span>
+        <button id="drawer-close-footer" type="button" class="px-4 py-2 bg-gov-black text-white font-semibold rounded-md text-sm hover:bg-gov-darkGrey transition-colors">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-gov-grey border-t border-gray-300 mt-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 text-xs sm:text-sm text-gov-darkGrey flex flex-col sm:flex-row justify-between gap-3">
+      <p>UK Visa &amp; Immigration Rules Guide (2026–2027) &middot; Informational Reference Tool</p>
+      <p>Always confirm official fees, forms, and guidance at <strong class="text-gov-black">gov.uk/browse/visas-immigration</strong></p>
+    </div>
+  </footer>
+
+  <!-- ================= APPLICATION DATA & LOGIC ================= -->
+  <script>
+    // Complete dataset of UK Visas, categories, pathways, and 2026–2027 rule updates
+    const VISA_DATA = [
+      // WORK & BUSINESS
+      {
+        id: 'skilled-worker',
+        name: 'Skilled Worker Visa',
+        category: 'Work & Business',
+        pathway: '5 yrs → 10 yrs (Jan 2027)',
+        threshold: '£41,700 or going rate (RQF 6+)',
+        badge: { text: 'ILR Change Jan 2027', type: 'red' },
+        summary: 'The main UK work route for sponsored jobs at degree level (RQF Level 6) or above with a licensed employer.',
+        requirements: [
+          'Confirmed job offer from a Home Office licensed sponsor.',
+          'Role at RQF Level 6 (degree level) or above, unless on a valid shortage list.',
+          'General salary threshold of £41,700 per year (or the occupation’s going rate).',
+          'Meet the English language requirement (B1 level).'
+        ],
+        feesAndAbsence: 'Up to 180 days absence in any 12-month period for ILR. Immigration Health Surcharge applies.',
+        updates: 'From 1 January 2027, the Immigration Salary List closes and a revised Temporary Shortage List takes effect (until 31 July 2028). From 27 January 2027, the standard ILR qualifying period rises from 5 years to 10 years under the "Earned Settlement" framework (5-year routes remain for higher earners, certain public sector roles, and transitional protections).'
+      },
+      {
+        id: 'health-care',
+        name: 'Health and Care Worker Visa',
+        category: 'Work & Business',
+        pathway: '5 yrs',
+        threshold: 'NHS / Registered Health Roles',
+        badge: { text: 'Updated Rule', type: 'orange' },
+        summary: 'Sub-route of Skilled Worker for eligible doctors, nurses, and health professionals working for the NHS or registered providers.',
+        requirements: [
+          'Eligible health occupation code with an approved NHS or health sponsor.',
+          'Exempt from paying the Immigration Health Surcharge (IHS).',
+          'Lower visa application fees compared to standard Skilled Worker.'
+        ],
+        feesAndAbsence: 'Up to 180 days absence per 12 months for ILR. Reduced fee and IHS-exempt.',
+        updates: 'Overseas recruitment for new care workers closed in July 2025. Eligible clinical and medical roles continue under revised sponsorship rules.'
+      },
+      {
+        id: 'global-talent',
+        name: 'Global Talent Visa',
+        category: 'Work & Business',
+        pathway: '3 yrs (Leaders)',
+        threshold: 'Endorsement Required',
+        badge: null,
+        summary: 'Unsponsored route for established or emerging leaders in academia, research, arts, culture, or digital technology.',
+        requirements: [
+          'Endorsement from an approved UK endorsing body (or eligible prestigious prize).',
+          'No job offer or minimum salary threshold required.',
+          'Freedom to switch employers, work flexibly, or be self-employed.'
+        ],
+        feesAndAbsence: 'Accelerated ILR in 3 years (for leaders / science & tech) or 5 years (arts/culture promising talent). Research absences abroad may be exempt.',
+        updates: 'Remains one of the fastest unsponsored routes to Indefinite Leave to Remain.'
+      },
+      {
+        id: 'innovator-founder',
+        name: 'Innovator Founder Visa',
+        category: 'Work & Business',
+        pathway: '3 yrs',
+        threshold: 'Endorsed Business Plan',
+        badge: null,
+        summary: 'For entrepreneurs setting up an innovative, viable, and scalable business in the UK.',
+        requirements: [
+          'Business idea endorsed by an approved UK endorsing body.',
+          'No fixed £50,000 minimum investment requirement (funding must fit the plan).',
+          'Regular check-in meetings with the endorsing body.'
+        ],
+        feesAndAbsence: 'Eligible for ILR after 3 years if business growth/achievement criteria are met.',
+        updates: 'No major 2027 structural changes announced.'
+      },
+      {
+        id: 'scale-up',
+        name: 'Scale-up Worker Visa',
+        category: 'Work & Business',
+        pathway: '5 yrs',
+        threshold: 'High-Growth Sponsor (6 mos)',
+        badge: null,
+        summary: 'For talented individuals recruited by a fast-growing UK scale-up business.',
+        requirements: [
+          'Sponsored job offer for the first 6 months only; unsponsored thereafter.',
+          'Graduate-level role meeting the Scale-up salary threshold.'
+        ],
+        feesAndAbsence: 'Standard 180-day absence rule per 12 months for ILR.',
+        updates: 'Flexible route allowing workers to change employers freely after the first 6 months.'
+      },
+      {
+        id: 'hpi',
+        name: 'High Potential Individual (HPI)',
+        category: 'Work & Business',
+        pathway: 'N/A (2–3 yrs)',
+        threshold: 'Top Global University Grad',
+        badge: null,
+        summary: 'Unsponsored visa for recent graduates of top-ranked global universities (outside the UK).',
+        requirements: [
+          'Degree awarded in the last 5 years from a university on the Global Universities List.',
+          'English language (B1) and personal savings requirement.'
+        ],
+        feesAndAbsence: 'Grants 2 years (Bachelor’s/Master’s) or 3 years (PhD). Does not lead directly to ILR.',
+        updates: 'Applicants can switch into Skilled Worker, Global Talent, or other settlement routes in-country.'
+      },
+      {
+        id: 'gbm',
+        name: 'Global Business Mobility (GBM)',
+        category: 'Work & Business',
+        pathway: 'N/A (Temporary)',
+        threshold: 'Overseas Transfer',
+        badge: null,
+        summary: 'Five temporary transfer routes for overseas businesses: Senior or Specialist Worker, Graduate Trainee, UK Expansion Worker, Service Supplier, and Secondment Worker.',
+        requirements: [
+          'Linked UK and overseas business entities (or eligible trade contract).',
+          'Certificate of Sponsorship and relevant role salary threshold.'
+        ],
+        feesAndAbsence: 'Maximum stay typically 5 years in any 6-year period (9 years for high earners). Does not lead directly to ILR.',
+        updates: 'Can count toward 10-year Long Residence if combined with other lawful visas.'
+      },
+      {
+        id: 'sportsperson',
+        name: 'International Sportsperson',
+        category: 'Work & Business',
+        pathway: '3 yrs (if 12m+)',
+        threshold: 'Governing Body Endorsement',
+        badge: null,
+        summary: 'For elite athletes and qualified coaches established at the highest level internationally.',
+        requirements: [
+          'Endorsement from the relevant UK sports governing body.',
+          'Sponsorship by a licensed UK sports club or organisation.'
+        ],
+        feesAndAbsence: 'Can apply for ILR after 3 years (for visas granted over 12 months).',
+        updates: 'No major 2027 changes announced.'
+      },
+      {
+        id: 'temp-work',
+        name: 'Temporary Work Visas',
+        category: 'Work & Business',
+        pathway: 'N/A (Temporary)',
+        threshold: 'Sponsor Required',
+        badge: null,
+        summary: 'Includes Seasonal Worker, Creative Worker, Charity Worker, Religious Worker, Government Authorised Exchange, and International Agreement visas.',
+        requirements: [
+          'Certificate of Sponsorship from an approved temporary work sponsor.',
+          'Specific eligibility rules depending on the exact sub-route.'
+        ],
+        feesAndAbsence: 'Typically 6 months to 2 years. Does not lead directly to ILR.',
+        updates: 'Seasonal and Creative Worker sub-routes remain subject to annual quota reviews.'
+      },
+      {
+        id: 'youth-mobility',
+        name: 'Youth Mobility & India YPS',
+        category: 'Work & Business',
+        pathway: 'N/A (2–3 yrs)',
+        threshold: 'Aged 18–30 (or 35)',
+        badge: null,
+        summary: 'Reciprocal cultural exchange visas allowing young adults from participating countries (including India Young Professionals Scheme) to live and work in the UK.',
+        requirements: [
+          'Citizenship of an eligible country (e.g., Australia, Canada, Japan, India via ballot).',
+          'Aged 18–30 (up to 35 for select countries like Australia, Canada, New Zealand, South Korea).',
+          'Meet maintenance savings requirement; no dependent children allowed.'
+        ],
+        feesAndAbsence: 'Valid for 2 years (3 years for select nationalities). Non-settlement route.',
+        updates: 'Ballot schedules run periodically for India YPS and selected partner countries.'
+      },
+
+      // STUDY & POST-STUDY
+      {
+        id: 'student',
+        name: 'Student Visa',
+        category: 'Study & Post-Study',
+        pathway: 'N/A (Study)',
+        threshold: 'Aged 16+ / Licensed Sponsor',
+        badge: { text: 'Updated Dec 2026', type: 'blue' },
+        summary: 'For international students aged 16 or over offered a place on a course at a licensed UK university or college.',
+        requirements: [
+          'Confirmation of Acceptance for Studies (CAS) from a licensed UK institution.',
+          'Proof of sufficient funds for tuition fees and living costs.',
+          'English language proficiency.'
+        ],
+        feesAndAbsence: 'Duration depends on course length. Time counts only toward 10-year Long Residence (if meeting rules).',
+        updates: 'Erasmus+ related Student Visa adjustments take effect on 31 December 2026.'
+      },
+      {
+        id: 'child-student',
+        name: 'Child Student Visa',
+        category: 'Study & Post-Study',
+        pathway: 'N/A (Study)',
+        threshold: 'Aged 4–17 / Independent School',
+        badge: { text: 'Updated Dec 2026', type: 'blue' },
+        summary: 'For children aged 4 to 17 who want to study at an independent fee-paying school in the UK.',
+        requirements: [
+          'Unconditional offer from a licensed independent school.',
+          'Consent from parent(s) or legal guardian(s).',
+          'Proof of funds for tuition, boarding/care, and living costs.'
+        ],
+        feesAndAbsence: 'Up to 6 years (under 16) or 3 years (aged 16–17).',
+        updates: 'Erasmus+ related Child Student Visa updates take effect on 31 December 2026.'
+      },
+      {
+        id: 'short-term-study',
+        name: 'Short-term Study Visa',
+        category: 'Study & Post-Study',
+        pathway: 'N/A (6–11 mos)',
+        threshold: 'English Language Course',
+        badge: null,
+        summary: 'For studying an accredited English language course in the UK lasting longer than 6 months and up to 11 months.',
+        requirements: [
+          'Accepted onto an English course at an accredited UK institution.',
+          'No right to work or extend inside the UK.'
+        ],
+        feesAndAbsence: 'Maximum 11 months.',
+        updates: 'Courses of 6 months or less are generally studied under the Standard Visitor Visa.'
+      },
+      {
+        id: 'graduate',
+        name: 'Graduate Visa',
+        category: 'Study & Post-Study',
+        pathway: 'N/A (18 mos / 3 yrs)',
+        threshold: 'UK Degree Completed',
+        badge: { text: 'Updated Jan 2027', type: 'red' },
+        summary: 'Unsponsored post-study work visa allowing international graduates to stay and work in the UK after completing an eligible UK degree.',
+        requirements: [
+          'Valid UK Student visa at the time of application.',
+          'Successful completion of a UK bachelor’s, master’s, or PhD degree reported to the Home Office.'
+        ],
+        feesAndAbsence: 'From Jan 2027: 18 months for bachelor’s & master’s graduates; 3 years for PhD graduates.',
+        updates: 'Major change from January 2027: standard Graduate Visa length is reduced from 2 years to 18 months for bachelor’s and master’s graduates (PhD remains 3 years).'
+      },
+
+      // FAMILY & KIDS
+      {
+        id: 'partner-spouse',
+        name: 'Partner / Spouse / Unmarried Partner',
+        category: 'Family & Kids',
+        pathway: '5 yrs (or 10 yrs)',
+        threshold: 'Financial & Genuine Req.',
+        badge: { text: 'New Rule Jan 2027', type: 'red' },
+        summary: 'For partners of British citizens or settled persons joining or remaining with their partner in the UK.',
+        requirements: [
+          'Genuine and subsisting relationship (married, civil partners, or 2+ years committed partnership).',
+          'Meet financial requirement (5-year route) and English language requirement.',
+          'Granted 2 yrs 9 mos (outside UK) or 2 yrs 6 mos (inside UK).'
+        ],
+        feesAndAbsence: 'Standard 5-year route to ILR (or 10-year route if exempt from financial/English criteria).',
+        updates: 'From 4 January 2027, a new credibility requirement enables Home Office decision makers to scrutinise whether declared employment and income are genuine (the financial threshold itself remains unchanged).'
+      },
+      {
+        id: 'fiance',
+        name: 'Fiancé(e) Visa',
+        category: 'Family & Kids',
+        pathway: 'Leads to 5-yr Partner',
+        threshold: '6 Months to Marry',
+        badge: null,
+        summary: 'A 6-month entry visa allowing an engaged partner to travel to the UK to marry or enter a civil partnership with a British/settled partner.',
+        requirements: [
+          'Plan to marry or form a civil partnership within 6 months.',
+          'No right to work during the 6-month fiancé(e) visa period.',
+          'Switch to the Partner Visa inside the UK after the ceremony.'
+        ],
+        feesAndAbsence: '6-month duration; time does not count directly toward the 5-year partner clock until switched.',
+        updates: 'Subject to the same genuine relationship and financial rules as Partner visas.'
+      },
+      {
+        id: 'parent-child-dep',
+        name: 'Parent & Child Dependent Visas',
+        category: 'Family & Kids',
+        pathway: '10 yrs (or 5 yrs)',
+        threshold: '10-Yr Route: No Income Min',
+        badge: { text: 'Key Kids Rule', type: 'purple' },
+        summary: 'For parents of a British citizen or 7-year-resident child, and children joining parents in the UK.',
+        requirements: [
+          'On the 10-year family route, there is NO minimum financial threshold.',
+          'Parent must have sole or shared parental responsibility and play an active role.',
+          'Fee waivers are available if unable to afford essential living costs or to protect a child’s wellbeing.'
+        ],
+        feesAndAbsence: 'Parents on the 10-year family route cannot include children on the same ILR application form—children must apply separately.',
+        updates: 'Turning 18 note: Dependants aged 18+ may continue only if their visa started before 18, they live with parent(s), and are not independent.'
+      },
+      {
+        id: '7-year-child',
+        name: '7-Year Child Rule (Appendix Private Life)',
+        category: 'Family & Kids',
+        pathway: 'Immediate ILR / 5 yrs',
+        threshold: '7+ Years Continuous Stay',
+        badge: { text: 'Fast-Track Kids', type: 'green' },
+        summary: 'Under Appendix Private Life, children who have lived continuously in the UK for 7+ years benefit from faster routes to settlement.',
+        requirements: [
+          'Born in the UK + lived here 7+ years: Eligible for IMMEDIATE Indefinite Leave to Remain (ILR).',
+          'Born outside the UK + lived here 7+ years: Eligible for permission to stay on a 5-year route to ILR (shortened from the old 10-year route) if unreasonable to leave.'
+        ],
+        feesAndAbsence: 'Child must NOT have spent 550 days or more outside the UK during the continuous period.',
+        updates: 'UK GCSEs/A-Levels in English can be used to satisfy the English requirement under Private Life rules once aged 18.'
+      },
+      {
+        id: '10-year-long-res',
+        name: '10-Year Long Residence & Form T',
+        category: 'Family & Kids',
+        pathway: '10 yrs → ILR / Citizenship',
+        threshold: '£3,226 ILR Fee',
+        badge: { text: 'Core 10-Yr Route', type: 'purple' },
+        summary: 'Covers both legal 10-year Long Residence ILR and direct British Citizenship registration (Form T) for children born in the UK who live here their first 10 years.',
+        requirements: [
+          'Long Residence (ILR): 10 continuous years of lawful residence in the UK (no long gaps).',
+          'Form T (Child Citizenship): Born in the UK and lived here for the first 10 years of life, regardless of parents’ immigration status.'
+        ],
+        feesAndAbsence: 'Standard Long Residence ILR fee: £3,226 (+ optional £1,000 super priority). Form T limit: max 90 days outside the UK in any of those 10 years.',
+        updates: 'Strict absence limits apply under Appendix Continuous Residence (generally 548 days total before April 2024 rules).'
+      },
+      {
+        id: 'adult-dep-relative',
+        name: 'Adult Dependent Relative Visa',
+        category: 'Family & Kids',
+        pathway: 'Immediate ILR',
+        threshold: 'Long-Term Personal Care',
+        badge: null,
+        summary: 'For adult relatives outside the UK who require long-term personal care due to age, illness, or disability.',
+        requirements: [
+          'Must require long-term personal care to perform everyday tasks.',
+          'Care must be unavailable or unaffordable in the applicant’s home country.',
+          'Sponsor in the UK must sign a 5-year maintenance and accommodation undertaking.'
+        ],
+        feesAndAbsence: 'Grants immediate settlement (ILR) if joining a British citizen or settled person.',
+        updates: 'Very high evidential threshold; legal advice strongly recommended.'
+      },
+      {
+        id: 'uk-ancestry',
+        name: 'UK Ancestry Visa',
+        category: 'Family & Kids',
+        pathway: '5 yrs',
+        threshold: 'UK-Born Grandparent',
+        badge: null,
+        summary: '5-year visa for Commonwealth citizens (aged 17+) who have a grandparent born in the UK, Channel Islands, or Isle of Man.',
+        requirements: [
+          'Commonwealth citizen aged 17 or over.',
+          'Proof of a UK-born grandparent and intention to work in the UK.',
+          'Adequate funds to support yourself without public funds.'
+        ],
+        feesAndAbsence: 'Leads to ILR after 5 continuous years (max 180 days absence per 12 months).',
+        updates: 'No major 2027 changes announced.'
+      },
+
+      // VISITOR & TRANSIT
+      {
+        id: 'standard-visitor',
+        name: 'Standard Visitor Visa',
+        category: 'Visitor & Transit',
+        pathway: 'N/A (Up to 6 mos)',
+        threshold: 'Tourism / Short Business',
+        badge: null,
+        summary: 'For tourism, visiting family/friends, short courses, or permitted business activities for up to 6 months.',
+        requirements: [
+          'Genuine visitor intending to leave the UK at the end of the visit.',
+          'No paid or unpaid work for a UK company.',
+          'Long-term multi-entry options available (2, 5, or 10 years).'
+        ],
+        feesAndAbsence: 'Maximum 6 months per single visit.',
+        updates: 'Visa-exempt nationalities must hold a UK ETA instead (see below).'
+      },
+      {
+        id: 'marriage-visitor',
+        name: 'Marriage Visitor Visa',
+        category: 'Visitor & Transit',
+        pathway: 'N/A (Up to 6 mos)',
+        threshold: 'Marry & Leave UK',
+        badge: null,
+        summary: 'For visiting the UK specifically to get married or register a civil partnership, then leaving the UK.',
+        requirements: [
+          'Must give notice and marry/form partnership within 6 months.',
+          'Cannot switch to a Partner Visa from inside the UK.'
+        ],
+        feesAndAbsence: 'Up to 6 months.',
+        updates: 'Use the Fiancé(e) Visa instead if intending to stay permanently.'
+      },
+      {
+        id: 'ppe-visitor',
+        name: 'Permitted Paid Engagement',
+        category: 'Visitor & Transit',
+        pathway: 'N/A (Up to 1 mo)',
+        threshold: 'Invited Specialist',
+        badge: null,
+        summary: 'Allows invited experts, lecturers, artists, or sportspeople to undertake short paid engagements in the UK.',
+        requirements: [
+          'Formal written invitation from a UK-based organisation.',
+          'Engagement must take place within the first 30 days of arrival.'
+        ],
+        feesAndAbsence: 'Integrated within Standard Visitor framework (engagement completed in 1 month).',
+        updates: 'Cannot be used for general employment.'
+      },
+      {
+        id: 'transit',
+        name: 'Transit Visas',
+        category: 'Visitor & Transit',
+        pathway: 'N/A (Up to 48 hrs)',
+        threshold: 'Border / Airside Transit',
+        badge: null,
+        summary: 'For passing through the UK border (Visitor in Transit) or remaining airside (DATV) on the way to another country.',
+        requirements: [
+          'Confirmed onward ticket leaving the UK within 48 hours.',
+          'Proof of permission to enter destination country.'
+        ],
+        feesAndAbsence: 'Up to 48 hours.',
+        updates: 'Exemptions apply for holders of certain valid US, Canada, Australia, or New Zealand visas.'
+      },
+      {
+        id: 'eta',
+        name: 'Electronic Travel Authorisation (ETA)',
+        category: 'Visitor & Transit',
+        pathway: 'N/A (Digital Permit)',
+        threshold: 'Visa-Exempt Visitors',
+        badge: { text: 'Digital Border', type: 'blue' },
+        summary: 'Digital pre-travel permission required for visa-exempt nationals travelling to or transiting through the UK.',
+        requirements: [
+          'Linked electronically to the traveller’s passport.',
+          'Required before boarding a flight, ferry, or train to the UK.'
+        ],
+        feesAndAbsence: 'Valid for 2 years (or until passport expires) for multiple visits up to 6 months.',
+        updates: 'Apply via the official UK ETA app or GOV.UK.'
+      },
+
+      // SETTLEMENT & SPECIAL SCHEMES
+      {
+        id: 'ilr',
+        name: 'Indefinite Leave to Remain (ILR)',
+        category: 'Settlement & Special Schemes',
+        pathway: 'Permanent Residence',
+        threshold: '3, 5, or 10 Years',
+        badge: { text: 'ILR Change Jan 2027', type: 'red' },
+        summary: 'Permanent residence in the UK, allowing holders to live, work, and study without time limits or immigration restrictions.',
+        requirements: [
+          'Complete qualifying continuous residence period (3, 5, or 10 years depending on route).',
+          'Pass the Life in the UK Test and meet B1 English requirement (aged 18–64).',
+          'Good character / no disqualifying criminal convictions.'
+        ],
+        feesAndAbsence: 'Generally max 180 days absence in any 12 months (Long Residence fee £3,226).',
+        updates: 'From 27 January 2027, Skilled Worker ILR shifts from 5 to 10 years under the "Earned Settlement" framework.'
+      },
+      {
+        id: 'euss',
+        name: 'EU Settlement Scheme (EUSS)',
+        category: 'Settlement & Special Schemes',
+        pathway: 'Settled Status (5 yrs)',
+        threshold: 'EU / EEA / Swiss Citizens',
+        badge: null,
+        summary: 'Provides Settled and Pre-Settled status, plus EUSS Family Permits, for eligible EU, EEA, and Swiss citizens and their family members.',
+        requirements: [
+          'Must generally have lived in the UK prior to 31 December 2020 (or be an eligible joining family member).'
+        ],
+        feesAndAbsence: 'Settled status allows up to 5 consecutive years outside the UK without losing status (4 years for Swiss citizens).',
+        updates: 'Pre-settled status holders benefit from automated extensions/conversions where eligible.'
+      },
+      {
+        id: 'bno',
+        name: 'British National (Overseas) BNO',
+        category: 'Settlement & Special Schemes',
+        pathway: '5 yrs',
+        threshold: 'Hong Kong BNO Citizens',
+        badge: null,
+        summary: 'Allows Hong Kong British National (Overseas) citizens and their immediate family members to live, work, and study in the UK.',
+        requirements: [
+          'BNO status and ordinary residence in Hong Kong (or the UK).',
+          'Financial ability to support and accommodate self for at least 6 months.'
+        ],
+        feesAndAbsence: '5-year route to ILR (30 months x 2 or single 5-year grant).',
+        updates: 'Eligible for British citizenship 12 months after obtaining ILR.'
+      },
+      {
+        id: 'ukraine',
+        name: 'Ukraine Schemes',
+        category: 'Settlement & Special Schemes',
+        pathway: 'Temporary Permission',
+        threshold: 'Homes / Permission Ext.',
+        badge: { text: 'Updated Jan 2027', type: 'orange' },
+        summary: 'Includes Homes for Ukraine Sponsorship, Ukraine Permission Extension, and legacy Ukraine Family Scheme provisions.',
+        requirements: [
+          'Existing permission under a UK Ukraine scheme for Permission Extension applications.',
+          'Exempt from application fees and the Immigration Health Surcharge.'
+        ],
+        feesAndAbsence: 'Does not currently lead directly to ILR.',
+        updates: 'From 4 January 2027, updated Ukraine Permission Extension rules apply for third-country nationals turning 18.'
+      },
+      {
+        id: 'asylum',
+        name: 'Asylum & Humanitarian Protection',
+        category: 'Settlement & Special Schemes',
+        pathway: '5 yrs Protection',
+        threshold: 'Refugee / Protection Claim',
+        badge: { text: 'Updated Jan 2027', type: 'blue' },
+        summary: 'Protection routes for individuals unable to return to their home country due to a well-founded fear of persecution or serious harm.',
+        requirements: [
+          'Demonstrate risk of persecution or serious harm under the Refugee Convention or ECHR.',
+          'Claim registered and assessed by the Home Office.'
+        ],
+        feesAndAbsence: 'No application fee. Subject to safe return review at settlement stage.',
+        updates: 'From 4 January 2027, updated online submission procedures take effect for asylum and protection applications.'
+      }
+    ];
+
+    // Timeline Events Data (Dec 2026 – Jan 2027)
+    const TIMELINE_DATA = [
+      {
+        date: '31 December 2026',
+        title: 'Student & Child Student Visa Erasmus+ Changes',
+        category: 'Study & Post-Study',
+        badge: { text: 'Study Rule', type: 'blue' },
+        description: 'Updated rules affecting Erasmus+ exchanges and study placements take effect across both the Student Visa and Child Student Visa routes.'
+      },
+      {
+        date: '1 January 2027',
+        title: 'Immigration Salary List Closes; Temporary Shortage List Begins',
+        category: 'Work & Business',
+        badge: { text: 'Shortage List', type: 'orange' },
+        description: 'The Immigration Salary List officially closes and is replaced by a revised Temporary Shortage List, scheduled to run until 31 July 2028.'
+      },
+      {
+        date: '4 January 2027',
+        title: 'Partner Credibility Rule, Ukraine Scheme & Asylum Online Updates',
+        category: 'Multiple Routes',
+        badge: { text: 'Multi-Route Update', type: 'red' },
+        description: 'Three major rules take effect: (1) Partner/Spouse Visa credibility requirement allows scrutiny of genuine employment/income (threshold unchanged); (2) Ukraine Permission Extension update for third-country nationals turning 18; (3) Updated online submission procedures for asylum claims.'
+      },
+      {
+        date: 'January 2027',
+        title: 'Graduate Visa Reduced to 18 Months',
+        category: 'Study & Post-Study',
+        badge: { text: 'Duration Cut', type: 'red' },
+        description: 'The standard post-study Graduate Visa duration drops from 2 years to 18 months for bachelor’s and master’s graduates. PhD graduates continue to receive 3 years.'
+      },
+      {
+        date: '27 January 2027',
+        title: 'Skilled Worker ILR Period Rises from 5 to 10 Years',
+        category: 'Work & Business / ILR',
+        badge: { text: 'Major ILR Change', type: 'red' },
+        description: 'Under the new "Earned Settlement" framework, the standard qualifying period for Indefinite Leave to Remain (ILR) on the Skilled Worker route rises from 5 years to 10 years. 5-year settlement pathways remain available for higher earners, certain public sector roles, and transitional protections.'
+      }
+    ];
+
+    // Badge styling helper
+    function getBadgeClasses(type) {
+      switch (type) {
+        case 'red': return 'bg-red-100 text-gov-red border border-red-200';
+        case 'orange': return 'bg-orange-100 text-orange-900 border border-orange-200';
+        case 'green': return 'bg-green-100 text-gov-green border border-green-200';
+        case 'purple': return 'bg-purple-100 text-gov-purple border border-purple-200';
+        case 'blue':
+        default: return 'bg-blue-100 text-gov-darkBlue border border-blue-200';
+      }
+    }
+
+    // Categories
+    const CATEGORIES = [
+      'All',
+      'Work & Business',
+      'Study & Post-Study',
+      'Family & Kids',
+      'Visitor & Transit',
+      'Settlement & Special Schemes'
+    ];
+
+    let activeCategory = 'All';
+    let searchQuery = '';
+
+    // DOM references
+    const visaGrid = document.getElementById('visa-grid');
+    const emptyState = document.getElementById('empty-state');
+    const resultsCount = document.getElementById('results-count');
+    const searchInput = document.getElementById('visa-search');
+    const filterContainer = document.getElementById('category-filters');
+
+    // Render Category Pills
+    function renderCategoryPills() {
+      filterContainer.innerHTML = CATEGORIES.map(cat => {
+        const isActive = cat === activeCategory;
+        return `
+          <button
+            type="button"
+            data-cat="${cat}"
+            class="cat-pill whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-colors border ${
+              isActive
+                ? 'bg-gov-black text-white border-gov-black'
+                : 'bg-gov-grey text-gov-black border-gray-300 hover:border-gov-black'
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.getAttribute('data-cat');
+          renderCategoryPills();
+          renderVisas();
+        });
+      });
+    }
+
+    // Render Visa Cards
+    function renderVisas() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = VISA_DATA.filter(v => {
+        const matchesCat = activeCategory === 'All' || v.category === activeCategory;
+        if (!matchesCat) return false;
+        if (!q) return true;
+        return (
+          v.name.toLowerCase().includes(q) ||
+          v.category.toLowerCase().includes(q) ||
+          v.pathway.toLowerCase().includes(q) ||
+          v.threshold.toLowerCase().includes(q) ||
+          v.summary.toLowerCase().includes(q) ||
+          (v.updates && v.updates.toLowerCase().includes(q))
+        );
+      });
+
+      resultsCount.textContent = `Showing ${filtered.length} of ${VISA_DATA.length} routes`;
+
+      if (filtered.length === 0) {
+        visaGrid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      visaGrid.innerHTML = filtered.map(v => `
+        <article
+          class="visa-card bg-white rounded-lg border border-gray-300 hover:border-gov-blue hover:shadow-md transition-all cursor-pointer flex flex-col justify-between p-5 group"
+          data-id="${v.id}"
+          tabindex="0"
+          role="button"
+          aria-label="View details for ${v.name}"
+        >
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <span class="text-[11px] font-bold uppercase tracking-wide text-gov-darkGrey bg-gov-grey px-2 py-0.5 rounded">
+                ${v.category}
+              </span>
+              ${v.badge ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded ${getBadgeClasses(v.badge.type)}">${v.badge.text}</span>` : ''}
+            </div>
+            <h3 class="text-lg font-bold text-gov-blue group-hover:underline leading-snug mb-2">
+              ${v.name}
+            </h3>
+            <p class="text-sm text-gov-darkGrey line-clamp-2 mb-4">
+              ${v.summary}
+            </p>
+          </div>
+          <div class="pt-3 border-t border-gray-200 flex items-center justify-between gap-2 text-xs">
+            <div>
+              <span class="text-gov-darkGrey block">Settlement</span>
+              <span class="font-bold text-gov-black">${v.pathway}</span>
+            </div>
+            <div class="text-right">
+              <span class="text-gov-darkGrey block">Key Threshold</span>
+              <span class="font-semibold text-gov-black">${v.threshold}</span>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      // Attach click & keyboard handlers to open detail drawer
+      document.querySelectorAll('.visa-card').forEach(card => {
+        const open = () => openDrawer(card.getAttribute('data-id'));
+        card.addEventListener('click', open);
+        card.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            open();
+          }
+        });
+      });
+    }
+
+    // Drawer Logic
+    const drawerWrapper = document.getElementById('drawer-wrapper');
+    const drawerBackdrop = document.getElementById('drawer-backdrop');
+    const drawerPanel = document.getElementById('drawer-panel');
+    const drawerCategory = document.getElementById('drawer-category');
+    const drawerTitle = document.getElementById('drawer-title');
+    const drawerBody = document.getElementById('drawer-body');
+
+    function openDrawer(visaId) {
+      const v = VISA_DATA.find(item => item.id === visaId);
+      if (!v) return;
+
+      drawerCategory.textContent = v.category;
+      drawerTitle.textContent = v.name;
+
+      drawerBody.innerHTML = `
+        <div class="flex flex-wrap gap-2">
+          ${v.badge ? `<span class="text-xs font-bold px-2.5 py-1 rounded ${getBadgeClasses(v.badge.type)}">${v.badge.text}</span>` : ''}
+          <span class="text-xs font-bold px-2.5 py-1 rounded bg-gov-grey text-gov-black border border-gray-300">Pathway: ${v.pathway}</span>
+        </div>
+
+        <p class="text-gov-black leading-relaxed">${v.summary}</p>
+
+        <div class="bg-gov-lightBlue border-l-4 border-gov-blue p-4 rounded-r-md">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-gov-darkBlue mb-1">2026–2027 Rule Updates &amp; Notes</h4>
+          <p class="text-sm text-gov-black">${v.updates}</p>
+        </div>
+
+        <div>
+          <h4 class="text-sm font-extrabold text-gov-black mb-2">Key Requirements</h4>
+          <ul class="list-disc pl-5 space-y-1.5 text-sm text-gov-darkGrey">
+            ${v.requirements.map(r => `<li>${r}</li>`).join('')}
+          </ul>
+        </div>
+
+        <div class="border-t border-gray-200 pt-4">
+          <h4 class="text-sm font-extrabold text-gov-black mb-1">Fees, Duration &amp; Absence Limits</h4>
+          <p class="text-sm text-gov-darkGrey">${v.feesAndAbsence}</p>
+        </div>
+      `;
+
+      drawerWrapper.classList.remove('hidden');
+      drawerWrapper.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('overflow-hidden');
+
+      requestAnimationFrame(() => {
+        drawerBackdrop.classList.remove('opacity-0');
+        drawerPanel.classList.remove('translate-x-full');
+      });
+    }
+
+    function closeDrawer() {
+      drawerBackdrop.classList.add('opacity-0');
+      drawerPanel.classList.add('translate-x-full');
+      document.body.classList.remove('overflow-hidden');
+      setTimeout(() => {
+        drawerWrapper.classList.add('hidden');
+        drawerWrapper.setAttribute('aria-hidden', 'true');
+      }, 250);
+    }
+
+    document.getElementById('drawer-close').addEventListener('click', closeDrawer);
+    document.getElementById('drawer-close-footer').addEventListener('click', closeDrawer);
+    drawerBackdrop.addEventListener('click', closeDrawer);
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && !drawerWrapper.classList.contains('hidden')) closeDrawer();
+    });
+
+    // Render Timeline
+    function renderTimeline() {
+      const container = document.getElementById('timeline-container');
+      container.innerHTML = TIMELINE_DATA.map(item => `
+        <div class="relative pl-6 sm:pl-8">
+          <span class="absolute -left-[10px] top-1.5 w-4 h-4 rounded-full bg-gov-blue border-4 border-gov-grey"></span>
+          <div class="bg-white rounded-lg border border-gray-300 p-4 sm:p-5 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-sm font-extrabold text-gov-blue">${item.date}</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded ${getBadgeClasses(item.badge.type)}">${item.badge.text}</span>
+            </div>
+            <h3 class="text-lg font-bold text-gov-black mb-1">${item.title}</h3>
+            <p class="text-xs font-semibold text-gov-darkGrey mb-2 uppercase tracking-wide">${item.category}</p>
+            <p class="text-sm text-gov-darkGrey leading-relaxed">${item.description}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // 10-Year & Kids Checker Logic
+    const checkerState = { birth: 'uk', years: '7to9', who: 'child' };
+
+    function renderCheckerResult() {
+      const el = document.getElementById('checker-result');
+      let title = '';
+      let badge = '';
+      let summary = '';
+      let points = [];
+
+      if (checkerState.who === 'parent') {
+        title = '10-Year Family Route (Parent of British / 7-Year Child)';
+        badge = '10-Year Route to ILR';
+        summary = 'Parents who have a British citizen child or a child who has lived in the UK for 7+ years—and do not meet the 5-year financial/English threshold—can apply under the 10-year family route.';
+        points = [
+          '<strong>No minimum income threshold</strong> on the 10-year family route.',
+          'Apply for Indefinite Leave to Remain (ILR) after 10 continuous years on qualifying visas.',
+          '<strong>Separate applications:</strong> Parents cannot include children on the same ILR form—children must apply separately.',
+          'Fee waivers are available if unable to afford essential living costs.'
+        ];
+      } else if (checkerState.birth === 'uk' && checkerState.years === '10plus') {
+        title = 'Direct British Citizenship Registration (Form T)';
+        badge = 'British Citizenship';
+        summary = 'A child born in the UK who has lived here continuously for the first 10 years of their life can register directly as a British citizen using Form T—regardless of their parents’ immigration status.';
+        points = [
+          '<strong>Strict absence limit:</strong> Must not have spent more than <strong>90 days</strong> outside the UK in any of those 10 years.',
+          'Good character requirement applies from age 10 onwards.',
+          'Bypasses the need for repeated visa extensions or ILR.'
+        ];
+      } else if (checkerState.birth === 'uk' && checkerState.years === '7to9') {
+        title = 'Immediate Settlement (ILR) — Appendix Private Life';
+        badge = 'Fast-Track ILR';
+        summary = 'Under the updated 7-year child rule in Appendix Private Life, a child born in the UK who has lived here continuously for at least 7 years can apply for immediate Indefinite Leave to Remain (ILR).';
+        points = [
+          'No need to wait until 10 years or complete repeated 2.5-year visa extensions.',
+          '<strong>Absence limit:</strong> Must not have spent 550 days or more outside the UK during that continuous period.',
+          'Must be unreasonable to expect the child to leave the UK.'
+        ];
+      } else if (checkerState.birth === 'abroad' && checkerState.years === '10plus') {
+        title = '10-Year Long Residence ILR (or 5-Year Private Life)';
+        badge = 'ILR Eligible';
+        summary = 'If the child has 10 continuous years of lawful residence, they may qualify for ILR under 10-Year Long Residence. If some residence was not lawful, check the 7-year Appendix Private Life route.';
+        points = [
+          '<strong>Long Residence ILR fee:</strong> £3,226 (optional £1,000 super priority).',
+          'Under Private Life (7+ years outside UK), absence limit is under 550 days.',
+          'Verify continuous residence rules prior to applying.'
+        ];
+      } else if (checkerState.birth === 'abroad' && checkerState.years === '7to9') {
+        title = '5-Year Route to Settlement — Appendix Private Life';
+        badge = '5-Year Route';
+        summary = 'A child born outside the UK who has lived here continuously for 7+ years can apply for permission to stay on the 5-year route to settlement (shortened from the old 10-year route).';
+        points = [
+          'Must show it would be unreasonable to expect the child to leave the UK.',
+          '<strong>Absence limit:</strong> Must not have spent 550 days or more outside the UK during the continuous period.',
+          'UK GCSEs/A-Levels in English count toward the English language requirement once aged 18.'
+        ];
+      } else {
+        title = 'Child Dependant / Family Route (Under 7 Years)';
+        badge = 'Dependent Visa';
+        summary = 'With fewer than 7 continuous years in the UK, a child generally applies in line with their parent(s)’ visa (e.g., Skilled Worker dependant, Student dependant, or Family route).';
+        points = [
+          'Does not yet meet the 7-year Private Life or 10-year Long Residence/Form T thresholds.',
+          'If born in the UK and a parent obtains ILR or British citizenship, the child can register as British immediately (Form MN1).',
+          'Keep careful records of travel dates for future 7-year or 10-year applications.'
+        ];
+      }
+
+      el.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-gov-blue">Likely Relevant Pathway</span>
+          <span class="text-xs font-bold bg-gov-blue text-white px-2.5 py-0.5 rounded">${badge}</span>
+        </div>
+        <h3 class="text-xl font-extrabold text-gov-black mb-2">${title}</h3>
+        <p class="text-sm text-gov-darkGrey leading-relaxed mb-4">${summary}</p>
+        <ul class="list-disc pl-5 space-y-1.5 text-sm text-gov-black">
+          ${points.map(p => `<li>${p}</li>`).join('')}
+        </ul>
+      `;
+    }
+
+    function bindCheckerGroup(groupId, stateKey) {
+      const group = document.getElementById(groupId);
+      group.querySelectorAll('.checker-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          checkerState[stateKey] = btn.getAttribute('data-value');
+          group.querySelectorAll('.checker-opt').forEach(b => {
+            b.className = 'checker-opt border-2 border-gray-300 bg-white text-gov-black font-medium px-4 py-3 rounded-md text-left text-sm hover:border-gov-blue transition-all';
+          });
+          btn.className = 'checker-opt border-2 border-gov-blue bg-gov-lightBlue text-gov-black font-semibold px-4 py-3 rounded-md text-left text-sm transition-all';
+          renderCheckerResult();
+        });
+      });
+    }
+
+    // Tab Switching Logic
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.classList.remove('border-gov-blue', 'text-gov-blue');
+          b.classList.add('border-transparent', 'text-gov-darkGrey');
+        });
+        btn.classList.add('border-gov-blue', 'text-gov-blue');
+        btn.classList.remove('border-transparent', 'text-gov-darkGrey');
+
+        document.querySelectorAll('.tab-panel').forEach(panel => {
+          panel.classList.add('hidden');
+        });
+        document.getElementById(`tab-${target}`).classList.remove('hidden');
+      });
+    });
+
+    // Search Input & Reset Button
+    searchInput.addEventListener('input', e => {
+      searchQuery = e.target.value;
+      renderVisas();
+    });
+
+    document.getElementById('reset-filters-btn').addEventListener('click', () => {
+      searchQuery = '';
+      searchInput.value = '';
+      activeCategory = 'All';
+      renderCategoryPills();
+      renderVisas();
+    });
+
+    // Initialize App
+    renderCategoryPills();
+    renderVisas();
+    renderTimeline();
+    bindCheckerGroup('q-birth', 'birth');
+    bindCheckerGroup('q-years', 'years');
+    bindCheckerGroup('q-who', 'who');
+    renderCheckerResult();
+  </script>
+</body>
+</html>
